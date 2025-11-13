@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembelajaran Bahasa Arab - Kata Ganti (Personal Pronouns)</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('padang pasir.jpg');
+
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      animation: moveSand 40s linear infinite;
+    }
+
+    @keyframes moveSand {
+      0% { background-position: 0 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    header {
+      background: rgba(255, 136, 0, 0.9);
+      text-align: center;
+      padding: 20px;
+      color: white;
+      font-size: 1.8em;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+      padding: 20px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      background: rgba(255, 136, 0, 0.9);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .question {
+      margin: 15px 0;
+      background: rgba(255, 250, 240, 0.8);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: orange;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: darkorange;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+
+    .score-box {
+      text-align: center;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: darkgreen;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>📘 Pembelajaran Bahasa Arab - Kata Ganti (Personal Pronouns)</header>
+  <main>
+    <section class="materi">
+      <img src="9.png" alt="Tabel Kata Ganti Bahasa Arab" />
+    </section>
+
+    <section class="quiz-section">
+      <h2>🧩 Pilihan Ganda (20 Soal)</h2>
+      <div id="pg-section"></div>
+      <div class="score-box" id="score"></div>
+
+      <h2>✏️ Isian Singkat (10 Soal)</h2>
+      <div id="isian-section"></div>
+
+      <h2>📝 Esai (5 Soal Menterjemahkan)</h2>
+      <div id="esai-section"></div>
+
+      <button onclick="cekJawaban()">Kirim Jawaban</button>
+    </section>
+  </main>
+
+  <script>
+    const pg = [
+      {q: "1. Apa arti أَنَا ?", a: ["Kamu", "Saya", "Dia", "Kami"], c: 1},
+      {q: "2. Kata هُوَ berarti?", a: ["Dia (lk)", "Dia (pr)", "Kami", "Mereka"], c: 0},
+      {q: "3. Apa bentuk jamak dari أَنْتَ ?", a: ["أَنْتُمْ", "هُمْ", "هُنَّ", "نَحْنُ"], c: 0},
+      {q: "4. Kata هِيَ berarti?", a: ["Dia (lk)", "Dia (pr)", "Kamu", "Kami"], c: 1},
+      {q: "5. Apa arti نَحْنُ ?", a: ["Kamu", "Dia", "Kami", "Mereka"], c: 2},
+      {q: "6. Kata أَنْتُنَّ digunakan untuk?", a: ["Kamu laki-laki", "Kamu perempuan", "Mereka laki-laki", "Mereka perempuan"], c: 1},
+      {q: "7. Kata يَكْتُبُونَ menunjukkan kegiatan siapa?", a: ["Aku", "Kamu", "Mereka (lk)", "Mereka (pr)"], c: 2},
+      {q: "8. Apa arti كَتَبْتَ ?", a: ["Kamu menulis", "Dia menulis", "Aku menulis", "Mereka menulis"], c: 0},
+      {q: "9. Kata تَكْتُبِينَ ditujukan kepada?", a: ["Laki-laki", "Perempuan", "Banyak orang", "Anak-anak"], c: 1},
+      {q: "10. Apa arti هُنَّ ?", a: ["Kami", "Mereka (pr)", "Kamu", "Dia"], c: 1},
+      {q: "11. Kata كَتَبَ bermakna?", a: ["Dia menulis", "Aku menulis", "Kamu menulis", "Kami menulis"], c: 0},
+      {q: "12. أَنْتَ digunakan untuk?", a: ["Laki-laki", "Perempuan", "Banyak orang", "Semua"], c: 0},
+      {q: "13. أَنْتِ digunakan untuk?", a: ["Perempuan", "Laki-laki", "Kami", "Mereka"], c: 0},
+      {q: "14. كَتَبْنَا artinya?", a: ["Kami menulis", "Kamu menulis", "Dia menulis", "Mereka menulis"], c: 0},
+      {q: "15. نَكْتُبُ berarti?", a: ["Kami menulis", "Aku menulis", "Kamu menulis", "Dia menulis"], c: 0},
+      {q: "16. أَنْتُمْ artinya?", a: ["Kalian (lk)", "Kalian (pr)", "Mereka", "Kami"], c: 0},
+      {q: "17. Apa lawan kata dari هُوَ ?", a: ["هِيَ", "أَنْتَ", "نَحْنُ", "أَنَا"], c: 0},
+      {q: "18. Apa arti تَكْتُبُ ?", a: ["Kamu menulis", "Aku menulis", "Dia menulis", "Mereka menulis"], c: 0},
+      {q: "19. Apa bahasa Arab dari 'mereka menulis' (lk)?", a: ["يَكْتُبُونَ", "تَكْتُبْنَ", "كَتَبَ", "يَكْتُبُ"], c: 0},
+      {q: "20. Apa arti كَتَبْتُ ?", a: ["Aku menulis", "Kamu menulis", "Dia menulis", "Mereka menulis"], c: 0},
+    ];
+
+    const pgContainer = document.getElementById('pg-section');
+    pg.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.classList.add('question');
+      div.innerHTML = `<p>${s.q}</p>` + s.a.map((opt, j) =>
+        `<label><input type="radio" name="pg${i}" value="${j}"> ${opt}</label>`
+      ).join('');
+      pgContainer.appendChild(div);
+    });
+
+    const isian = [
+      "1. Tulis arti kata هِيَ dalam Bahasa Indonesia.",
+      "2. Apa bentuk lampau dari يَكْتُبُ ?",
+      "3. Tulis arti kata نَكْتُبُ.",
+      "4. Apa bahasa Arab dari ‘kami menulis’?",
+      "5. Tulis arti أَنْتُمْ.",
+      "6. Apa bahasa Arab dari ‘dia (pr) menulis’?",
+      "7. Apa arti kata هُنَّ?",
+      "8. Sebutkan kata ganti untuk ‘aku’.",
+      "9. Apa bentuk mudhari’ dari كَتَبْتَ?",
+      "10. Sebutkan arti تَكْتُبِينَ."
+    ];
+
+    const isianContainer = document.getElementById('isian-section');
+    isian.forEach((q) => {
+      const div = document.createElement('div');
+      div.classList.add('question');
+      div.innerHTML = `<p>${q}</p><input type="text" placeholder="Jawaban kamu...">`;
+      isianContainer.appendChild(div);
+    });
+
+    const esai = [
+      "1. Terjemahkan kalimat berikut: أَنَا أَكْتُبُ الدَّرْسَ.",
+      "2. Terjemahkan kalimat: هُوَ يَكْتُبُ الكِتَابَ.",
+      "3. Terjemahkan kalimat: نَحْنُ نَكْتُبُ فِي الكُرَّاسَةِ.",
+      "4. Terjemahkan kalimat: أَنْتِ تَكْتُبِينَ الجُمْلَةَ.",
+      "5. Terjemahkan kalimat: هُمْ يَكْتُبُونَ القِصَّةَ."
+    ];
+
+    const esaiContainer = document.getElementById('esai-section');
+    esai.forEach((q) => {
+      const div = document.createElement('div');
+      div.classList.add('question');
+      div.innerHTML = `<p>${q}</p><textarea rows="3" placeholder="Tuliskan terjemahanmu di sini..."></textarea>`;
+      esaiContainer.appendChild(div);
+    });
+
+    function cekJawaban() {
+      let skor = 0;
+      pg.forEach((s, i) => {
+        const jawaban = document.querySelector(`input[name='pg${i}']:checked`);
+        if (jawaban && parseInt(jawaban.value) === s.c) skor++;
+      });
+      const total = pg.length;
+      document.getElementById('score').innerHTML = `Nilai kamu: ${skor}/${total} (${Math.round((skor/total)*100)}%) 🎉`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
